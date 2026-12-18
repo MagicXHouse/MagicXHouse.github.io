@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="224" viewBox="0 0 756 224" role="img" aria-labelledby="title desc">
+  <title id="title">两台相机共用一条分界线</title>
+  <desc id="desc">七列像素从左到右编号一至七。分界线在第四列和第五列之间。左边宽四列，右边宽七减四等于三列。</desc>
+  <style>
+    text {font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;font-weight:600}
+    .paper {fill:#f2f6f9} .boundary {color:#213b4b} .a {color:#116471} .b {color:#97461f}
+    @media (prefers-color-scheme:dark) {
+      .paper {fill:#1d2731} .boundary {color:#eef4f7} .a {color:#7addde} .b {color:#ffc092}
+    }
+  </style>
+  <rect width="756" height="224" rx="15" class="paper"/>
+  <g font-size="27" class="boundary">
+    <text x="428" y="37" fill="currentColor">分界线</text>
+    <path d="M428 49V154m-8-96 8 8 8-8" stroke="currentColor" stroke-width="3.5" fill="none"/>
+  </g>
+  <path fill="#116875" d="M29 74h96v70H29zm100 0h96v70h-96zm100 0h96v70h-96zm100 0h94v70h-94z"/>
+  <path fill="#aa4d22" d="M433 74h94v70h-94zm98 0h96v70h-96zm100 0h96v70h-96z"/>
+  <g font-size="31" fill="white">
+    <text x="78" y="120">1</text><text x="178" y="120">2</text><text x="278" y="120">3</text><text x="378" y="120">4</text>
+    <text x="478" y="120">5</text><text x="578" y="120">6</text><text x="678" y="120">7</text>
+  </g>
+  <g font-size="28">
+    <g class="a"><path d="M30 154v10h392v-10" fill="none" stroke="currentColor" stroke-width="3"/><text x="226" y="202" fill="currentColor">左边 4 列</text></g>
+    <g class="b"><path d="M434 154v10h292v-10" fill="none" stroke="currentColor" stroke-width="3"/><text x="580" y="202" fill="currentColor">右边 7 − 4 = 3 列</text></g>
+  </g>
+</svg>

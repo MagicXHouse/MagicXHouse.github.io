@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-minimal.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"magicxhouse.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"Searching...","empty":"We didn't find any results for the search: ${query}","hits_time":"${hits} results found in ${time} ms","hits":"${hits} results found"}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="双人分屏游戏里，窗口宽 1280 像素时画面严丝合缝，缩到 1279 却露出一条竖线。用 7 列像素看懂原因，再用一行减法检查自己的画面有没有漏画或重叠。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="渲染分屏中的像素取整问题">
+<meta property="og:url" content="https://magicxhouse.github.io/2026/12/18/cocos%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/%E6%B8%B2%E6%9F%93%E5%88%86%E5%B1%8F%E4%B8%AD%E7%9A%84%E5%83%8F%E7%B4%A0%E5%8F%96%E6%95%B4%E9%97%AE%E9%A2%98/index.html">
+<meta property="og:site_name" content="MagicX Story">
+<meta property="og:description" content="双人分屏游戏里，窗口宽 1280 像素时画面严丝合缝，缩到 1279 却露出一条竖线。用 7 列像素看懂原因，再用一行减法检查自己的画面有没有漏画或重叠。">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://magicxhouse.github.io/images/2026/split-pixels.svg">
+<meta property="og:image" content="https://magicxhouse.github.io/images/2026/split-pixels-edge.svg">
+<meta property="article:published_time" content="2026-12-18T09:15:00.000Z">
+<meta property="article:modified_time" content="2026-12-18T09:27:49.815Z">
+<meta property="article:author" content="MagicX">
+<meta property="article:tag" content="cocos">
+<meta property="article:tag" content="渲染">
+<meta property="article:tag" content="摄像机">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://magicxhouse.github.io/images/2026/split-pixels.svg">
+
+
+<link rel="canonical" href="https://magicxhouse.github.io/2026/12/18/cocos%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/%E6%B8%B2%E6%9F%93%E5%88%86%E5%B1%8F%E4%B8%AD%E7%9A%84%E5%83%8F%E7%B4%A0%E5%8F%96%E6%95%B4%E9%97%AE%E9%A2%98/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"en","comments":true,"permalink":"https://magicxhouse.github.io/2026/12/18/cocos%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/%E6%B8%B2%E6%9F%93%E5%88%86%E5%B1%8F%E4%B8%AD%E7%9A%84%E5%83%8F%E7%B4%A0%E5%8F%96%E6%95%B4%E9%97%AE%E9%A2%98/","path":"2026/12/18/cocos工程实践/渲染分屏中的像素取整问题/","title":"渲染分屏中的像素取整问题"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>渲染分屏中的像素取整问题 | MagicX Story</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  
+
+  <script class="next-config" data-name="mermaid" type="application/json">{"enable":true,"theme":{"light":"default","dark":"dark"},"js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.1/mermaid.min.js","integrity":"sha256-BmQmdWDS8X2OTbrwELWK366LV6escyWhHHe0XCTU/Hk="}}</script>
+  <script src="/js/third-party/tags/mermaid.js" defer></script>
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">MagicX Story</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="Search" role="button">
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>Home</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>About</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>Tags</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>Categories</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>Archives</a></li>
+  </ul>
+</nav>
+
+
+
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%8A%8A%E5%B1%8F%E5%B9%95%E7%BC%A9%E5%88%B0-7-%E5%88%97"><span class="nav-number">1.</span> <span class="nav-text">一、把屏幕缩到 7 列</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E4%B8%A4%E8%BE%B9%E5%85%B1%E7%94%A8%E4%B8%80%E6%9D%A1%E5%88%86%E7%95%8C%E7%BA%BF"><span class="nav-number">2.</span> <span class="nav-text">二、两边共用一条分界线</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E7%9B%B8%E6%9C%BA%E6%80%8E%E4%B9%88%E7%9F%A5%E9%81%93%E8%BF%99%E6%9D%A1%E7%BA%BF%E5%9C%A8%E5%93%AA%E5%84%BF%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">三、相机怎么知道这条线在哪儿？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E4%B8%A4%E8%BE%B9%E5%8A%A0%E8%B5%B7%E6%9D%A5%E5%88%9A%E5%A5%BD-7-%E5%88%97%EF%BC%8C%E5%B0%B1%E4%B8%80%E5%AE%9A%E5%AF%B9%E5%90%97%EF%BC%9F"><span class="nav-number">4.</span> <span class="nav-text">四、两边加起来刚好 7 列，就一定对吗？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%80%8E%E4%B9%88%E6%8E%92%E6%9F%A5%E8%87%AA%E5%B7%B1%E9%A1%B9%E7%9B%AE%E9%87%8C%E7%9A%84%E6%8E%A5%E7%BC%9D%EF%BC%9F"><span class="nav-number">5.</span> <span class="nav-text">五、怎么排查自己项目里的接缝？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E7%AA%97%E5%8F%A3%E5%AE%BD%E5%BA%A6%E6%98%AF%E5%81%B6%E6%95%B0%E5%B0%B1%E5%AE%89%E5%85%A8%E4%BA%86%E5%90%97%EF%BC%9F"><span class="nav-number">6.</span> <span class="nav-text">六、窗口宽度是偶数就安全了吗？</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="MagicX"
+      src="/images/touxiang.jpg">
+  <p class="site-author-name" itemprop="name">MagicX</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">18</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">7</span>
+        <span class="site-state-item-name">categories</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">18</span>
+        <span class="site-state-item-name">tags</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/MagicXHouse" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;MagicXHouse" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:xiaojianhang001@gmail.com" title="E-Mail → mailto:xiaojianhang001@gmail.com" rel="noopener me" target="_blank"><i class="fa fa-envelope fa-fw"></i>E-Mail</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="en">
+    <link itemprop="mainEntityOfPage" href="https://magicxhouse.github.io/2026/12/18/cocos%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/%E6%B8%B2%E6%9F%93%E5%88%86%E5%B1%8F%E4%B8%AD%E7%9A%84%E5%83%8F%E7%B4%A0%E5%8F%96%E6%95%B4%E9%97%AE%E9%A2%98/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/touxiang.jpg">
+      <meta itemprop="name" content="MagicX">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="MagicX Story">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="渲染分屏中的像素取整问题 | MagicX Story">
+      <meta itemprop="description" content="双人分屏游戏里，窗口宽 1280 像素时画面严丝合缝，缩到 1279 却露出一条竖线。用 7 列像素看懂原因，再用一行减法检查自己的画面有没有漏画或重叠。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          渲染分屏中的像素取整问题
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+      
+
+      <time title="Created: 2026-12-18 17:15:00 / Modified: 17:27:49" itemprop="dateCreated datePublished" datetime="2026-12-18T17:15:00+08:00">2026-12-18</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/cocos%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5/" itemprop="url" rel="index"><span itemprop="name">cocos工程实践</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+            <div class="post-description">双人分屏游戏里，窗口宽 1280 像素时画面严丝合缝，缩到 1279 却露出一条竖线。用 7 列像素看懂原因，再用一行减法检查自己的画面有没有漏画或重叠。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>假设你在做一款双人合作的横版冒险游戏。1P 得留在雪山上踩住机关，2P 才能穿过沙漠里的石门。两个人坐在同一台电脑前，游戏里的角色却隔了半张地图。镜头该跟着谁？</p>
+<p>干脆把屏幕一分为二。<strong>左相机</strong>跟着 1P，把雪山画在左半屏。<strong>右相机</strong>跟着 2P，把沙漠画在右半屏。2P 往前跑的时候，右边的风景跟着往后退，左边的雪山纹丝不动。</p>
+<p>现在沙漠里刮起了沙尘暴。好几层半透明的风沙叠在一起，游戏开始掉帧。你想省点绘制开销，又不想让 1P 的画面跟着变糊，于是只降低右相机的渲染分辨率。</p>
+<p>以 1280 × 720 的窗口为例，左右各占 640 × 720。左边照常直接画到窗口上。右边把宽高都降到原来的 75%，先画一张 480 × 540 的小图，再放大铺满右半屏。</p>
+<p>游戏跑起来，两幅画面严丝合缝。随手把窗口从 1280 像素拖到 <strong>1279，中间露出了一条竖线。再拖到 1278，线又没了。</strong></p>
+<p>这时候你可能会怀疑，右边那张小图放大时，边缘是不是糊了？有个更容易验证的猜想。<strong>两台相机会不会都以为，中间那一列归对方画？</strong></p>
+<h2 id="一、把屏幕缩到-7-列"><a href="#一、把屏幕缩到-7-列" class="headerlink" title="一、把屏幕缩到 7 列"></a>一、把屏幕缩到 7 列</h2><p>这个游戏是虚构的，但这条缝是我在 Cocos 4 旧管线的 WebGL 1 分屏测试里遇到过的。为了看清它，把 1279 列简化成 7 列，每格代表窗口里的一列像素。</p>
+<p><img src="/images/2026/split-pixels.svg" alt="1P 的雪山占第 1 至 3 列，2P 的沙漠占第 5 至 7 列，两台相机都漏掉了第 4 列"></p>
+<p>7 除以 2，等于 3.5。两台相机都知道自己占一半，偏偏对这半个像素的处理不同。</p>
+<p><strong>左边的雪山要画多宽？</strong> 直接绘制时，宽度 3.5 传到了 WebGL 1 后端，在这里被截掉了小数部分，剩下 3。于是雪山画了第 1、2、3 列。</p>
+<p><strong>右边的沙漠从哪里开始贴？</strong> 把小图放回窗口时，缩放代码先把中线的位置四舍五入，3.5 变成了 4。于是它给左边留出 4 列，自己从第 5 列画到第 7 列。</p>
+<p><strong>左边只画了 3 列，右边却给它留了 4 列。</strong> 第 4 列露出了窗口的底色。底色是黑的，玩家看到的就是一条黑线。</p>
+<p>这也解释了为什么拖一下窗口，线就消失了。换成 8 列，一半刚好是 4，截掉小数和四舍五入碰巧得到了同一个结果。</p>
+<h2 id="二、两边共用一条分界线"><a href="#二、两边共用一条分界线" class="headerlink" title="二、两边共用一条分界线"></a>二、两边共用一条分界线</h2><p>如果拿剪刀把一张纸分成两半，只要剪一刀，两张纸自然就能拼回去。哪怕这一刀剪偏了一点，也不会凭空少掉一条纸。</p>
+<p>分屏也可以这么算。先定下这一刀剪在哪儿，再量两边各有多宽。</p>
+<p><img src="/images/2026/split-pixels-edge.svg" alt="分界线落在第 4 列和第 5 列之间，左边得到 4 列，右边得到剩下的 3 列"></p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> split = <span class="title class_">Math</span>.<span class="title function_">round</span>(width / <span class="number">2</span>);</span><br><span class="line"><span class="keyword">const</span> leftWidth = split;</span><br><span class="line"><span class="keyword">const</span> rightWidth = width - split;</span><br></pre></td></tr></table></figure>
+
+<p>这里最容易忽略的是最后一行。如果两边都把自己的宽度四舍五入，算出来就是 4 + 4。总共只有 7 列，怎么分得下？</p>
+<p>多出来的那一列给左边还是右边都行。<strong>分界线定在哪儿，两边就都认这一个位置。</strong></p>
+<p>换回实际的窗口宽度，结果就很直观了。</p>
+<table>
+<thead>
+<tr>
+<th align="right">窗口宽度</th>
+<th align="right">中线位置</th>
+<th align="right">左边画几列</th>
+<th align="right">右边画几列</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1279</td>
+<td align="right">639.5 → 640</td>
+<td align="right">640</td>
+<td align="right">639</td>
+</tr>
+<tr>
+<td align="right">1280</td>
+<td align="right">640</td>
+<td align="right">640</td>
+<td align="right">640</td>
+</tr>
+<tr>
+<td align="right">1281</td>
+<td align="right">640.5 → 641</td>
+<td align="right">641</td>
+<td align="right">640</td>
+</tr>
+</tbody></table>
+<h2 id="三、相机怎么知道这条线在哪儿？"><a href="#三、相机怎么知道这条线在哪儿？" class="headerlink" title="三、相机怎么知道这条线在哪儿？"></a>三、相机怎么知道这条线在哪儿？</h2><p>回到雪山和沙漠的例子。光盯着右相机那张小图，很容易漏掉问题的另一半。<strong>左相机虽然没做缩放，也得按相同的规则算出雪山画到哪里。</strong></p>
+<p>Cocos 用 <code>viewport</code> 表示每台相机在窗口里占的那块区域。把整个窗口的宽度看作 1，左相机从 0 开始，占 0.5。右相机从 0.5 开始，也占 0.5。</p>
+<p>两边算输出区域时都用到了 <code>getCameraViewport</code>。下面摘出 <code>cocos/rendering/pipeline-funcs.ts</code> 里计算水平方向的几行。</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> &#123; viewport, <span class="variable language_">window</span> &#125; = camera;</span><br><span class="line">out.<span class="property">x</span> = <span class="title function_">pixelEdge</span>(viewport.<span class="property">x</span>, <span class="number">0</span>, <span class="variable language_">window</span>.<span class="property">width</span>);</span><br><span class="line">out.<span class="property">width</span> = <span class="title function_">pixelEdge</span>(</span><br><span class="line">    viewport.<span class="property">x</span>, viewport.<span class="property">width</span>, <span class="variable language_">window</span>.<span class="property">width</span></span><br><span class="line">) - out.<span class="property">x</span>;</span><br></pre></td></tr></table></figure>
+
+<p><code>pixelEdge</code> 把比例换成整数像素位置。先把左边界记在 <code>out.x</code> 里，再算出右边界。最后那个减法就是<strong>右边界减去左边界，得到宽度</strong>。</p>
+<p>拿 1279 像素宽的窗口算一遍，看看沙漠最后贴在哪里。</p>
+<ul>
+<li>左边界在窗口的 50%，也就是 639.5，取整得到 640。</li>
+<li>右边界在窗口的 100%，也就是 1279。</li>
+<li>宽度等于 1279 − 640，正好 639 列。</li>
+</ul>
+<p>这里的 640 表示前面已经留了 640 列，所以沙漠从第 641 列开始。雪山也按窗口的 50% 算右边界，刚好画完前 640 列。</p>
+<details>
+<summary>展开看取整函数和直接绘制的代码</summary>
+
+<p>下面是同一文件里的 <code>pixelEdge</code>。</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">pixelEdge</span> (<span class="params"><span class="attr">origin</span>: <span class="built_in">number</span>, <span class="attr">extent</span>: <span class="built_in">number</span>, <span class="attr">size</span>: <span class="built_in">number</span></span>): <span class="built_in">number</span> &#123;</span><br><span class="line">    <span class="keyword">const</span> edge = <span class="title class_">Math</span>.<span class="title function_">fround</span>(<span class="title class_">Math</span>.<span class="title function_">fround</span>(origin) + <span class="title class_">Math</span>.<span class="title function_">fround</span>(extent));</span><br><span class="line">    <span class="keyword">return</span> <span class="title class_">Math</span>.<span class="title function_">round</span>(<span class="title class_">Math</span>.<span class="title function_">fround</span>(edge * size));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>两个函数名字很像，分工不同。<code>Math.fround</code> 让这里的计算尽量和原生端的单精度浮点运算一致。最后把边界取成整数的是 <code>Math.round</code>。</p>
+<p>前面说直接绘制时 3.5 变成了 3，在 <code>cocos/gfx/webgl/webgl-commands.ts</code> 里可以看到这两行。</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">realRenderArea.<span class="property">x</span> = renderArea.<span class="property">x</span> &lt;&lt; lodLevel;</span><br><span class="line">realRenderArea.<span class="property">width</span> = renderArea.<span class="property">width</span> &lt;&lt; lodLevel;</span><br></pre></td></tr></table></figure>
+
+<p>这个例子里 <code>lodLevel</code> 为 0。即使左移 0 位，JavaScript 也会先把数转成整数。打开浏览器控制台试一下，<code>3.5 &lt;&lt; 0</code> 的结果就是 3。</p>
+<p>修正后，两台相机在走到这里之前就已经算好了整数边界。</p>
+</details>
+
+<h2 id="四、两边加起来刚好-7-列，就一定对吗？"><a href="#四、两边加起来刚好-7-列，就一定对吗？" class="headerlink" title="四、两边加起来刚好 7 列，就一定对吗？"></a>四、两边加起来刚好 7 列，就一定对吗？</h2><p>再想一个情况。沙尘暴停了，雪山上下起了暴雪。这回换成左边缩放，右边直接画。如果两边仍旧各算各的，左边画 4 列，右边画 3 列。加起来正好 7 列。</p>
+<p>可右边现在走的是直接绘制流程。它的起点和宽度都是 3.5，都被截成了 3。也就是说，跳过前 3 列，再画 3 列。</p>
+<p>左边画第 1 到 4 列，右边画第 4 到 6 列。<strong>第 4 列画了两次，第 7 列一次都没画。</strong></p>
+<p>点一下「雪山缩放」，看看哪两列出了问题。再点「共用边界」，留意最下面一排数字。</p>
+<script src="/js/split-pixels.js" defer></script>
+
+<h2 id="五、怎么排查自己项目里的接缝？"><a href="#五、怎么排查自己项目里的接缝？" class="headerlink" title="五、怎么排查自己项目里的接缝？"></a>五、怎么排查自己项目里的接缝？</h2><p>可以先做个小实验。保留两台相机各自的缩放设置，画之前把整个窗口清成洋红色。让左相机画一整块不透明的蓝色，右相机画一整块不透明的黄色。</p>
+<p>再把窗口从 1280 调到 1279。<strong>蓝黄之间如果露出一条洋红色的线，就知道那一列底色没被盖住。</strong> 这时候先查两台相机画到了哪儿，可以省下不少翻贴图、查采样的工夫。</p>
+<p>要查重叠，还得看两台相机<strong>最终画到窗口上的区域</strong>。这里要用窗口的实际像素坐标，别把沙漠那张 480 × 540 的小图尺寸拿来算。</p>
+<p>从左往右量，用右图的起点减去左图的右边界。</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> gap = right.<span class="property">x</span> - (left.<span class="property">x</span> + left.<span class="property">width</span>);</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>gap = 1</code>，中间空了一列。开头那个 1279 像素的例子，算出来就是 640 − 639。</li>
+<li><code>gap = -1</code>，中间有一列两台相机都画了。后画的可能盖住先画的，光看截图还真看不出来。</li>
+<li><code>gap = 0</code>，中间刚好接上。再看看最左和最右有没有漏。</li>
+</ul>
+<p>这个思路也很适合写成自动化测试。把两个绘制区域从左到右排好，依次检查窗口左侧、中缝和窗口右侧。</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_">expect</span>(regions[<span class="number">0</span>].<span class="property">x</span>).<span class="title function_">toBe</span>(<span class="number">0</span>);</span><br><span class="line"><span class="title function_">expect</span>(regions[<span class="number">0</span>].<span class="property">width</span>).<span class="title function_">toBe</span>(regions[<span class="number">1</span>].<span class="property">x</span>);</span><br><span class="line"><span class="title function_">expect</span>(regions[<span class="number">1</span>].<span class="property">x</span> + regions[<span class="number">1</span>].<span class="property">width</span>).<span class="title function_">toBe</span>(width);</span><br></pre></td></tr></table></figure>
+
+<p>这段代码来自 <code>tests/rendering/legacy-camera-scale.test.ts</code>。测试用了 1279 和 1281 两种宽度，左右相机谁缩放、谁先画，都换过来跑一遍。</p>
+<h2 id="六、窗口宽度是偶数就安全了吗？"><a href="#六、窗口宽度是偶数就安全了吗？" class="headerlink" title="六、窗口宽度是偶数就安全了吗？"></a>六、窗口宽度是偶数就安全了吗？</h2><p>想想修图软件里的效果对比。拖动一条竖线，左边看原图，右边看调色后的照片。</p>
+<p>窗口还是 1280 像素宽。把线放在正中间，左右各 640，没问题。把它拖到三分之一的位置，分界线就落在了 426.67 像素附近。左边截成 426，右边取成 427，那条缝又回来了。</p>
+<p>这时候连相机都没有了，解法还是一样。<strong>先把分界线定在 427，再让原图画满前 427 列，调色图接手剩下的 853 列。</strong> 拖动时，两边只读同一个位置。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/cocos/" rel="tag"># cocos</a>
+              <a href="/tags/%E6%B8%B2%E6%9F%93/" rel="tag"># 渲染</a>
+              <a href="/tags/%E6%91%84%E5%83%8F%E6%9C%BA/" rel="tag"># 摄像机</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/07/cocos%E6%BA%90%E7%A0%81%E7%AC%94%E8%AE%B0/Cocos%E7%89%A9%E7%90%86%E4%B8%8E%E5%B8%A7%E7%8E%87%EF%BC%9A60fps%E7%9A%84%E9%9A%90%E5%90%AB%E5%A5%91%E7%BA%A6/" rel="prev" title="Cocos物理与帧率：60fps的隐含契约">
+                  <i class="fa fa-angle-left"></i> Cocos物理与帧率：60fps的隐含契约
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">MagicX</span>
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="Back to top">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

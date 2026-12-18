@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="756" height="306" viewBox="0 0 756 306" role="img" aria-labelledby="title desc">
+  <title id="title">把一行像素放大，看看两台相机在分界处留下的空隙</title>
+  <desc id="desc">将窗口简化为七列。左相机覆盖第一至三列，右相机覆盖第五至七列，红色斜纹表示第四列没有相机绘制。两幅风景仅表示画面内容。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#75c8df"/><stop offset="1" stop-color="#e6f8d9"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#ffae79"/><stop offset="1" stop-color="#ffe7a9"/>
+    </linearGradient>
+    <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#fff4ef"/>
+      <path d="M-1 1 1-1M0 16 16 0M15 17 17 15" fill="none" stroke="#f7c2b5" stroke-width="4"/>
+    </pattern>
+    <path id="pine" d="M0 0h1v3h1v2h1v2h-1v1h1v2h1v2H1v3H0v-3h-3v-2h1V8h1V7h-1V5h1V3h1Z"/>
+    <path id="cactus" d="M0 0h2v8h2V4h2v5H5v1H2v5H0v-4h-3v-1h-1V5h2v4h2Z"/>
+    <style>
+      text {font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-anchor:middle;font-weight:600}
+      .paper {fill:#f2f6f9} .tick {fill:#445565} .a {color:#116471} .b {color:#97461f} .gap {color:#af332a}
+      @media (prefers-color-scheme:dark) {
+        .paper {fill:#1d2731} .tick {fill:#d5e1e9} .a {color:#7addde} .b {color:#ffc092} .gap {color:#ffa89e}
+      }
+    </style>
+  </defs>
+  <rect width="756" height="306" rx="15" class="paper"/>
+  <g font-size="28" fill="currentColor">
+    <g class="a"><text x="178" y="40">左相机 · 3 列</text><path d="M29 67V57H327V67" stroke="currentColor" stroke-width="3" fill="none"/></g>
+    <g class="gap"><text x="378" y="40">漏画</text><path d="M378 48V66m-7-7 7 7 7-7" stroke="currentColor" stroke-width="3" fill="none"/></g>
+    <g class="b"><text x="578" y="40">右相机 · 3 列</text><path d="M429 67V57H727V67" stroke="currentColor" stroke-width="3" fill="none"/></g>
+  </g>
+  <!-- One band is one output column. The landscapes identify the two cameras. -->
+  <g transform="translate(28 78) scale(4)" shape-rendering="crispEdges">
+    <rect width="75" height="40" fill="url(#sky)"/>
+    <path fill="#f9fff0" d="M4 9h4V7h3V5h6v2h3v2h5v2H4ZM54 6h4V4h4V3h4v2h3v1h4v2H54Z"/>
+    <path fill="#64b1b5" d="M0 22h5v-3h4v-2h4v-3h4v2h3v3h4v-2h4v-4h3v-3h3V7h4v4h3v3h3v3h4v3h3v-2h3v-3h3v-3h4v2h2v3h4v2h4v3h4v8H0Z"/>
+    <path fill="#eafff7" d="M28 13h3v-3h3V7h4v4h3v3h3v3h-4v-2h-3v-2h-3v2h-3v2h-3ZM54 15h3v-3h4v2h2v3h-3v-1h-3v2h-3Z"/>
+    <path fill="#328d95" d="M0 17h4v2h4v2h7v-2h6v2h4v2h7v2h11v-2h5v-2h7v1h6v-2h4v-2h4v-3h6v16H0Z"/>
+    <path fill="#165969" d="M0 23h6v-1h12v2h8v2h10v2h13v-2h9v-1h7v-3h10v14H0Z"/>
+    <path fill="#65c8c4" d="M0 29h75v11H0Z"/>
+    <path fill="#c6f5df" d="M25 30h15v1H25Zm21 1h10v1H46ZM12 34h20v1H12Zm22 2h8v1h-8Zm9-3h18v1H43Z"/>
+    <g fill="#103d4c"><use href="#pine" x="3" y="15"/><use href="#pine" x="10" y="21"/><use href="#pine" x="18" y="24"/><use href="#pine" x="64" y="22"/><use href="#pine" x="71" y="13"/>
+      <path d="M0 29h7v2h6v2h7v2h6v2h5v2h11v-1h6v-1h7v-2h7v-3h4v-3h9v11H0Z"/>
+    </g>
+  </g>
+  <rect x="328" y="78" width="100" height="160" fill="url(#hatch)"/>
+  <path d="M364 144l28 28m0-28-28 28" stroke="#bd3f30" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(428 78) scale(4)" shape-rendering="crispEdges">
+    <rect width="75" height="40" fill="url(#dusk)"/>
+    <path fill="#fff4bb" d="M33 7h8v1h2v2h2v3h1v6h-1v2h-2v2H31v-2h-2v-2h-1v-6h1v-3h2V8h2Z"/>
+    <path fill="#ffe0a6" d="M4 8h9V6h7v2h6v1H4Zm46 2h10V8h6v2h6v1H50Z"/>
+    <path fill="#e38c5e" d="M0 14h6v2h5v2h7v2h4v2h5v-3h3v-2h4v2h3v2h8v2h5v-4h4v-2h5v-3h5v2h4v2h7v13H0Z"/>
+    <path fill="#bd5b47" d="M0 16h5v-3h1V9h9v3h2v7h2v2h3v3h6v2h13v-2h4v-3h2v-7h5v6h2v2h3v-5h5v5h3v-3h5v-3h5v15H0Z"/>
+    <path fill="#924350" d="M0 20h7v3h4v2h8v2h8v2h9v2h10v-2h11v-2h5v-3h8v-4h5v15H0Z"/>
+    <path fill="#f3a35e" d="M0 30h33v-1h11v1h31v10H0Z"/>
+    <path fill="#ffd18a" d="M26 31h17v1H26Zm13 3h19v1H39Zm-18 2h9v1h-9Z"/>
+    <g fill="#582f49"><use href="#cactus" x="9" y="15"/><use href="#cactus" x="58" y="21"/><use href="#cactus" x="68" y="13"/>
+      <path d="M0 27h6v2h7v2h4v2h6v2h4v2h10v2h8v-2h9v-3h7v-3h4v-3h6v-2h4v14H0Z"/>
+    </g>
+  </g>
+  <path d="M128 78v160m100-160v160m300-160v160m100-160v160" fill="none" stroke="#fff" stroke-width="2.5" stroke-opacity=".85"/>
+  <path d="M328 78v160M428 78v160" stroke="#c14d3a" stroke-width="3" stroke-dasharray="6 5"/>
+  <g class="tick" font-size="30">
+    <text x="78" y="282">1</text><text x="178" y="282">2</text><text x="278" y="282">3</text>
+    <text x="378" y="282" class="gap" fill="currentColor">4</text>
+    <text x="478" y="282">5</text><text x="578" y="282">6</text><text x="678" y="282">7</text>
+  </g>
+</svg>
